@@ -19,5 +19,12 @@
                 <p>Aucune catégorie</p>
             {% endfor %}
         <a href="{{ path('app_home') }}">Retour a la liste</a>
+        {% if is_granted('ARTICLE_MANAGE', article) %}
+            <a href="{{ path('app_article_edit', {id: article.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('app_article_delete', {id: article.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('article_delete') }}">
+                <button type="submit">Supprimer</button>
+            </form>
+        {% endif %}
     </div>
 {% endblock %}

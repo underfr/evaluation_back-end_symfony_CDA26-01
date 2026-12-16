@@ -27,4 +27,9 @@ class ArticleService
         $this->em->flush();
     }
 
+    public function delete(Article $article): void
+    {
+        $this->em->remove($article);
+        $this->em->flush();
+    }
 }

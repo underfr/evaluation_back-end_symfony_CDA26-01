@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class ArticleController extends AbstractController
@@ -89,5 +90,15 @@ final class ArticleController extends AbstractController
         return $this->render('article/edit.html.twig', [
             'articleForm' => $form
         ]);
+    }
+
+    #[Route('/article/{id<\d+>}/delete', name: 'app_article_delete', methods: ['POST'])]
+    #[IsGranted('ARTICLE_MANAGE', subject: 'article')]
+    #[IsCsrfTokenValid('article_delete')]
+    public function showDeleteArticle(Article $article, ArticleService $articleService): Response
+    {
+        $articleService->delete($article);
+        $this->addFlash('success', 'Article deleted!');
+        return $this->redirectToRoute('app_my_articles');
     }
 }

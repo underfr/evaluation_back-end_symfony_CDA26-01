@@ -22,7 +22,10 @@
             {% endfor %}
             <a href="{{ path('app_article_show', {id: article.id}) }}">Détail</a>
             <a href="{{ path('app_article_edit', {id: article.id}) }}">Modifier</a>
-            <a href="">Supprimer</a>
+            <form method="post" action="{{ path('app_article_delete', {id: article.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('article_delete') }}">
+                <button type="submit">Supprimer</button>
+            </form>
         {% else %}
             <p>Aucun article</p>
         {% endfor %}
