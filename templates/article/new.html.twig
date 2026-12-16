@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un article{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un article</h1>
+
+    {{ form_errors(articleForm) }}
+    {{ form_start(articleForm) }}
+    {{ form_row(articleForm.title) }}
+    {{ form_row(articleForm.content) }}
+    {{ form_row(articleForm.categories) }}
+    <button type="submit" class="btn">Ajouter</button>
+    {{ form_end(articleForm) }}
+{% endblock %}

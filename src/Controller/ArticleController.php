@@ -4,11 +4,15 @@ namespace App\Controller;
 
 use App\Entity\Article;
 use App\Entity\Category;
+use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
 use App\Repository\CategoryRepository;
+use App\Service\ArticleService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class ArticleController extends AbstractController
 {
@@ -39,6 +43,24 @@ final class ArticleController extends AbstractController
         return $this->render('article/index.html.twig', [
             'articles' => $articles,
             'categories' => $categories
+        ]);
+    }
+
+    #[Route('/article/new', name: 'app_article_new')]
+    #[IsGranted('ROLE_USER')]
+    public function createArticle(Request $request, ArticleService $articleService): Response
+    {
+        $article = new Article();
+        $user = $this->getUser();
+        $form = $this->createForm(ArticleType::class, $article);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $articleService->create($user, $article);
+            $this->addFlash('success', 'Article created!');
+            return $this->redirectToRoute('app_home');
+        }
+        return $this->render('article/new.html.twig', [
+            'articleForm' => $form
         ]);
     }
 }
