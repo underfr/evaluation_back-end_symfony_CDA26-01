@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un catégorie{% endblock %}
+
+{% block body %}
+    <h1>Ajouter une catégorie</h1>
+
+    {{ form_errors(categoryForm) }}
+    {{ form_start(categoryForm) }}
+    {{ form_row(categoryForm.name) }}
+    <button type="submit" class="btn">Ajouter</button>
+    {{ form_end(categoryForm) }}
+
+    <h2>Liste des catégories</h2>
+    <ul>
+    {% for categorie in categories %}
+        <li>{{ categorie.name }}</li>
+    {% endfor %}
+    </ul>
+
+{% endblock %}
