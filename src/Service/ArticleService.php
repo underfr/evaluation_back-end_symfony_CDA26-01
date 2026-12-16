@@ -22,4 +22,9 @@ class ArticleService
         $this->em->flush();
     }
 
+    public function update(): void
+    {
+        $this->em->flush();
+    }
+
 }

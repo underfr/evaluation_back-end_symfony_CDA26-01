@@ -74,4 +74,20 @@ final class ArticleController extends AbstractController
             'articles' => $articles
         ]);
     }
+
+    #[Route('/article/{id<\d+>}/edit', name: 'app_article_edit')]
+    #[IsGranted('ARTICLE_MANAGE', subject: 'article')]
+    public function showEditArticle(Article $article, Request $request, ArticleService $articleService): Response
+    {
+        $form = $this->createForm(ArticleType::class, $article);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $articleService->update();
+            $this->addFlash('success', 'Article updated!');
+            return $this->redirectToRoute('app_my_articles');
+        }
+        return $this->render('article/edit.html.twig', [
+            'articleForm' => $form
+        ]);
+    }
 }

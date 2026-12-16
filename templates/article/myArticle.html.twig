@@ -21,7 +21,7 @@
                 <p>Aucune catégorie</p>
             {% endfor %}
             <a href="{{ path('app_article_show', {id: article.id}) }}">Détail</a>
-            <a href="">Modifier</a>
+            <a href="{{ path('app_article_edit', {id: article.id}) }}">Modifier</a>
             <a href="">Supprimer</a>
         {% else %}
             <p>Aucun article</p>
