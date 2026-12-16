@@ -25,8 +25,11 @@ class RegisterService
         return $this->passwordHasher->hashPassword($user, $password);
     }
 
-    public function create(User $user): array
+    public function create(User $user, string $password): array
     {
+
+        $user->setPassword($this->hash($user, $password));
+
         if ($this->userRepository->findOneBy(["email" => $user->getEmail()])) {
             return ["type" => "danger", "message" => "Le compte " . $user->getEmail() . " existe déja"];
         }
