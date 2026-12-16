@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes articles{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    </style>
+
+    <div class="example-wrapper">
+        <a href="{{ path('app_home') }}">Tous les articles</a>
+        {% for article in articles %}
+            <h2>{{ article.title }}</h2>
+            <p>{{ article.author.username }}</p>
+            <p>{{ article.createdAt|date('d/m/Y') }}</p>
+            <p>{{ article.content }}</p>
+            {% for categorie in article.categories %}
+                <a href="{{ path('app_category_show', {id: categorie.id}) }}">{{ categorie.name }}</a>
+            {% else %}
+                <p>Aucune catégorie</p>
+            {% endfor %}
+            <a href="{{ path('app_article_show', {id: article.id}) }}">Détail</a>
+            <a href="">Modifier</a>
+            <a href="">Supprimer</a>
+        {% else %}
+            <p>Aucun article</p>
+        {% endfor %}
+    </div>
+{% endblock %}

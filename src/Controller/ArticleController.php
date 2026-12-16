@@ -63,4 +63,15 @@ final class ArticleController extends AbstractController
             'articleForm' => $form
         ]);
     }
+
+    #[Route('/my-articles', name: 'app_my_articles')]
+    #[IsGranted('ROLE_USER')]
+    public function showMyArticles(ArticleRepository $articleRepository): Response
+    {
+        $user = $this->getUser();
+        $articles = $articleRepository->findUserArticle($user);
+        return $this->render('article/myArticle.html.twig', [
+            'articles' => $articles
+        ]);
+    }
 }
